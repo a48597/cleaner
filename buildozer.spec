@@ -5,7 +5,7 @@ package.domain = org.example
 source.dir = .
 source.include_exts = py
 version = 1.0
-requirements = python3,kivy==2.3.0,pyjnius,android,pillow,arabic-reshaper,future,python-bidi==0.4.2,six
+requirements = python3,kivy,pyjnius,android,pillow,arabic-reshaper,future,python-bidi==0.4.2,six
 orientation = portrait
 fullscreen = 0
 android.api = 33

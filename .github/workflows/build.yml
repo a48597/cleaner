@@ -21,7 +21,11 @@ jobs:
       - name: Install buildozer
         run: pip install buildozer cython==0.29.36
       - name: Build APK
-        run: buildozer -v android debug
+        run: |
+          buildozer -v android debug || true
+          SDK=$HOME/.buildozer/android/platform/android-sdk
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --sdk_root=$SDK "build-tools;34.0.0"
+          buildozer -v android debug
       - uses: actions/upload-artifact@v4
         with:
           name: SmartCleaner-APK

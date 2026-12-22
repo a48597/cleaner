@@ -22,10 +22,14 @@ jobs:
         run: pip install buildozer cython==0.29.36
       - name: Build APK
         run: |
-          buildozer -v android debug || true
+          buildozer -v android debug > first.log 2>&1 || true
           SDK=$HOME/.buildozer/android/platform/android-sdk
-          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --sdk_root=$SDK "build-tools;34.0.0"
-          buildozer -v android debug
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --sdk_root=$SDK "build-tools;34.0.0" || true
+          set -o pipefail
+          buildozer -v android debug 2>&1 | tee build.log
+      - name: Show last lines of log
+        if: failure()
+        run: tail -n 60 build.log
       - uses: actions/upload-artifact@v4
         with:
           name: SmartCleaner-APK
